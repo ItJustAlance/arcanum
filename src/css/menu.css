@@ -1,0 +1,386 @@
+.arcanum-menu {
+  --menu-accent: #fc792d;
+  --menu-border: rgba(255, 255, 255, 0.06);
+  --menu-offset: 92px;
+  --menu-columns: 4;
+  --menu-gap: 24px;
+  width: 100%;
+  color: #fff;
+  background: #1e1e1e;
+  font-family: Geist, sans-serif;
+}
+
+.arcanum-menu .arcanum-menu__panel:not(.show) {
+  display: none;
+}
+
+.arcanum-menu p,
+.arcanum-menu ul {
+  margin: 0;
+  padding: 0;
+}
+
+.arcanum-menu ul {
+  list-style: none;
+}
+
+.arcanum-menu .arcanum-menu__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.arcanum-menu .arcanum-menu__container {
+  width: 100%;
+  max-width: 1640px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.arcanum-menu .arcanum-menu__navigation {
+  padding-top: 32px;
+}
+
+.arcanum-menu .arcanum-menu__tabs {
+  display: flex;
+  gap: 20px;
+}
+
+.arcanum-menu .arcanum-menu__tab {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 1px solid var(--menu-border);
+}
+
+.arcanum-menu .arcanum-menu__tab button {
+  display: block;
+  width: 100%;
+  margin-bottom: -1px;
+  padding: 0 4px 15px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.36);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.arcanum-menu .arcanum-menu__tab button:hover,
+.arcanum-menu .arcanum-menu__tab.active button {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.arcanum-menu .arcanum-menu__tab.active button {
+  border-bottom-color: #f19848;
+}
+
+.arcanum-menu .arcanum-menu__categories {
+  padding-block: 28px 26px;
+}
+
+.arcanum-menu .arcanum-menu__category-list {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.arcanum-menu .arcanum-menu__category-list::-webkit-scrollbar {
+  display: none;
+}
+
+.arcanum-menu .arcanum-menu__category-list > li {
+  flex: 0 0 auto;
+}
+
+.arcanum-menu .arcanum-menu__category {
+  display: block;
+  padding: 10px 30px;
+  border-radius: 50px;
+  background: var(--menu-border);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 28px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.arcanum-menu a.arcanum-menu__category:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.arcanum-menu .arcanum-menu__category[aria-current] {
+  background: linear-gradient(#ff7b2f, #b34a0d);
+  color: #fff;
+}
+
+.arcanum-menu .arcanum-menu__category[aria-disabled] {
+  cursor: default;
+}
+
+.arcanum-menu a:focus-visible,
+.arcanum-menu button:focus-visible {
+  outline: 2px solid #f19848;
+  outline-offset: -2px;
+}
+
+.arcanum-menu .arcanum-menu__section {
+  padding-block: 34px 16px;
+  border-top: 1px solid var(--menu-border);
+  scroll-margin-top: var(--menu-offset);
+}
+
+.arcanum-menu .arcanum-menu__panel {
+  padding-bottom: 40px;
+}
+
+.arcanum-menu .arcanum-menu__panel--bar .arcanum-menu__section {
+  padding-block: 44px 40px;
+}
+
+.arcanum-menu .arcanum-menu__heading,
+.arcanum-menu .arcanum-menu__group-heading {
+  margin: 0 0 26px;
+  color: #fff;
+  font-family: "Yeseva One", serif;
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  line-height: 48px;
+  text-transform: uppercase;
+}
+
+.arcanum-menu .arcanum-menu__panel--bar .arcanum-menu__heading {
+  margin-bottom: 36px;
+}
+
+.arcanum-menu .arcanum-menu__group-heading {
+  margin-bottom: 34px;
+  font-size: 20px;
+  line-height: 29px;
+}
+
+.arcanum-menu .arcanum-menu__group + .arcanum-menu__group {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--menu-border);
+}
+
+.arcanum-menu .arcanum-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--menu-columns), minmax(0, 1fr));
+  gap: var(--menu-gap);
+}
+
+.arcanum-menu .arcanum-menu__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.arcanum-menu .arcanum-menu__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.arcanum-menu .arcanum-menu__details {
+  padding-inline: 4px;
+}
+
+.arcanum-menu .arcanum-menu__name {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 28px;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.arcanum-menu .arcanum-menu__name::after {
+  display: block;
+  width: min(193px, 100%);
+  height: 1px;
+  margin-top: 11px;
+  background: url("../img/menu-catalog/divider.svg") left center no-repeat;
+  content: "";
+}
+
+.arcanum-menu .arcanum-menu__description {
+  margin-top: 11px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.arcanum-menu .arcanum-menu__prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.arcanum-menu .arcanum-menu__prices > li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: min(120px, 100%);
+  line-height: 26px;
+}
+
+.arcanum-menu .arcanum-menu__amount {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.arcanum-menu .arcanum-menu__price {
+  color: var(--menu-accent);
+  font-family: "Yeseva One", serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.arcanum-menu .arcanum-menu__empty {
+  padding-block: 34px;
+}
+
+@media (max-width: 1279px) {
+  .arcanum-menu {
+    --menu-columns: 2;
+    --menu-offset: 76px;
+  }
+
+  .arcanum-menu .arcanum-menu__container {
+    max-width: 808px;
+  }
+
+  .arcanum-menu .arcanum-menu__panel--food .arcanum-menu__grid {
+    row-gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .arcanum-menu {
+    --menu-offset: 66px;
+    --menu-gap: 16px;
+  }
+
+  .arcanum-menu .arcanum-menu__navigation {
+    padding-top: 18px;
+  }
+
+  .arcanum-menu .arcanum-menu__tabs {
+    gap: 8px;
+  }
+
+  .arcanum-menu .arcanum-menu__tab {
+    flex: 1 1 auto;
+  }
+
+  .arcanum-menu .arcanum-menu__tab button {
+    padding: 0 2px 10px;
+    font-size: 11px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+
+  .arcanum-menu .arcanum-menu__categories {
+    padding-block: 18px 15px;
+  }
+
+  .arcanum-menu .arcanum-menu__category {
+    padding: 0 16px;
+    font-size: 11px;
+    line-height: 34px;
+  }
+
+  .arcanum-menu .arcanum-menu__section,
+  .arcanum-menu .arcanum-menu__panel--bar .arcanum-menu__section {
+    padding-block: 16px 20px;
+  }
+
+  .arcanum-menu .arcanum-menu__heading,
+  .arcanum-menu .arcanum-menu__panel--bar .arcanum-menu__heading {
+    margin-bottom: 14px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .arcanum-menu .arcanum-menu__group-heading {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .arcanum-menu .arcanum-menu__group + .arcanum-menu__group {
+    margin-top: 14px;
+    padding-top: 14px;
+  }
+
+  .arcanum-menu .arcanum-menu__panel--food .arcanum-menu__grid {
+    row-gap: 16px;
+  }
+
+  .arcanum-menu .arcanum-menu__card {
+    gap: 8px;
+  }
+
+  .arcanum-menu .arcanum-menu__details {
+    padding-inline: 2px;
+  }
+
+  .arcanum-menu .arcanum-menu__name {
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .arcanum-menu .arcanum-menu__name::after {
+    width: min(76px, 100%);
+    margin-top: 8px;
+    background-image: url("../img/menu-catalog/divider-mobile.svg");
+  }
+
+  .arcanum-menu .arcanum-menu__description {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .arcanum-menu .arcanum-menu__prices {
+    gap: 4px 12px;
+    margin-top: 8px;
+  }
+
+  .arcanum-menu .arcanum-menu__prices > li {
+    min-width: 46px;
+    gap: 0;
+    line-height: 18px;
+  }
+
+  .arcanum-menu .arcanum-menu__amount,
+  .arcanum-menu .arcanum-menu__price {
+    font-size: 11px;
+  }
+
+  .arcanum-menu .arcanum-menu__price {
+    color: #ff8d4b;
+  }
+}

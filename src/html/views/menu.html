@@ -1,6 +1,6 @@
 <%
 var data = {
-title: "Новость — Arcanum Lounge",
+title: "Меню — Arcanum Lounge",
 copyright: "Arcanum",
 logo: "img/logo-menu.svg"
 };
@@ -14,6 +14,15 @@ var footerHtml = _.template(require('../includes/footer.html'))({
 mobileFooter,
 mobileMenu
 });
+
+var catalog = require('../includes/menu-catalog.json');
+var menuHtml = _.template(require('../includes/menu-catalog.html'))({
+  menus: [
+    { id: 'food', title: 'Основное меню', sections: catalog.food },
+    { id: 'bar', title: 'Барная карта', sections: catalog.bar, unavailable: ['Кофе', 'Молочные коктейли', 'Фреши', 'Классические коктейли', 'Авторские коктейли'] },
+    { id: 'hookah', title: 'Кальян', sections: [] }
+  ]
+});
 %><!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -22,296 +31,15 @@ mobileMenu
   <title><%= data.title %></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700;800&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/menu.css">
 </head>
 <body>
 
 <div class="inner-page over">
   <%= headerHtml %>
   
-  <main class="inner-page-container bg111">
-    <div class="all">
-      <section class="menu-wrapper js-tabs-wrapper">
-        <!-- Вкладки навигации -->
-        <div class="menu-tabs">
-          <ul class="menu-tabs-list js-tabs-list">
-            <li class="active"><span>Основное меню</span></li>
-            <li><span>Барная карта</span></li>
-            <li><span>Кальян</span></li>
-          </ul>
-        </div>
-        
-        <div class="menu-tabs-content js-tabs-box show">
-          <div class="menu-section">
-            <h2 class="menu-section__title">Закуски1</h2>
-            
-            <div class="menu-list">
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример нример названия ример названия ример названия ример названия азвания блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">32 000Р</div>
-                </div>
-              </div>
-              
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-            </div><!-- end menu-list -->
-          </div><!-- end menu-section -->
-          
-          <div class="menu-section">
-            <h2 class="menu-section__title">Горячие блюда</h2>
-            <div class="menu-list">
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        
-        </div><!-- end menu-tabs-content -->
-        <div class="menu-tabs-content js-tabs-box">
-          <div class="menu-section">
-            <h2 class="menu-section__title">Закуски2</h2>
-            
-            <div class="menu-list">
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия ример названия ример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-            </div><!-- end menu-list -->
-          </div><!-- end menu-section -->
-          
-          <div class="menu-section">
-            <h2 class="menu-section__title">Горячие блюда</h2>
-            <div class="menu-list">
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        
-        </div><!-- end menu-tabs-content -->
-        <div class="menu-tabs-content js-tabs-box">
-          <div class="menu-section">
-            <h2 class="menu-section__title">Закуски3</h2>
-            
-            <div class="menu-list">
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-            </div><!-- end menu-list -->
-          </div><!-- end menu-section -->
-          
-          <div class="menu-section">
-            <h2 class="menu-section__title">Горячие блюда</h2>
-            <div class="menu-list">
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-              <div class="menu-box">
-                <div class="menu-box__img">
-                  <img src="img/dish-photo.jpg" alt="Пример названия блюда">
-                </div>
-                <div class="menu-box__right">
-                  <div class="menu-box__info">
-                    <h3 class="menu-name">Пример названия блюда</h3>
-                    <p class="menu-description">По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст.</p>
-                  </div>
-                  <div class="menu-box__price">1000Р</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        
-        </div><!-- end menu-tabs-content -->
-      </section>
-      
-    </div>
-  </main>
+  <%= menuHtml %>
   <%= footerHtml %>
   
   <div id="modal-booking" class="just-modal">

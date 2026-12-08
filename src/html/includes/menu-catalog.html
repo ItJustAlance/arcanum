@@ -1,0 +1,75 @@
+<main class="inner-page-container arcanum-menu js-tabs-wrapper">
+  <h1 class="arcanum-menu__visually-hidden">Меню</h1>
+  <nav class="arcanum-menu__navigation" aria-label="Виды меню">
+    <ul class="arcanum-menu__tabs arcanum-menu__container js-tabs-list">
+      <% menus.forEach(function (menu, index) { %>
+        <li class="arcanum-menu__tab<%= index === 0 ? ' active' : '' %>">
+          <button type="button" aria-controls="menu-<%- menu.id %>"><%- menu.title %></button>
+        </li>
+      <% }); %>
+    </ul>
+  </nav>
+
+  <% menus.forEach(function (menu, index) { %>
+    <div class="arcanum-menu__panel arcanum-menu__panel--<%- menu.id %> js-tabs-box<%= index === 0 ? ' show' : '' %>" id="menu-<%- menu.id %>">
+      <% if (menu.sections.length) { %>
+        <nav class="arcanum-menu__categories arcanum-menu__container" aria-label="Разделы: <%- menu.title %>">
+          <ul class="arcanum-menu__category-list">
+            <% menu.sections.forEach(function (section, index) { %>
+              <li>
+                <a class="arcanum-menu__category menu-href" href="#menu-<%- menu.id %>-<%- section.id %>"<%= index === 0 ? ' aria-current="location"' : '' %>><%- section.title %></a>
+              </li>
+            <% }); %>
+            <% (menu.unavailable || []).forEach(function (title) { %>
+              <li><span class="arcanum-menu__category" aria-disabled="true"><%- title %></span></li>
+            <% }); %>
+          </ul>
+        </nav>
+        <% menu.sections.forEach(function (section) { %>
+          <section class="arcanum-menu__section" id="menu-<%- menu.id %>-<%- section.id %>">
+            <div class="arcanum-menu__container">
+              <h2 class="arcanum-menu__heading"><%- section.title %></h2>
+              <% (section.groups || [section]).forEach(function (group) { %>
+                <div class="arcanum-menu__group">
+                  <% if (group !== section) { %>
+                    <h3 class="arcanum-menu__group-heading"><%- group.title %></h3>
+                  <% } %>
+                  <ul class="arcanum-menu__grid">
+                    <% group.items.forEach(function (item) { %>
+                      <li class="arcanum-menu__card">
+                        <% if (item.image) { %>
+                          <img class="arcanum-menu__photo" src="img/menu-catalog/<%- item.image %>" alt="" width="382" height="382" loading="lazy" decoding="async">
+                        <% } %>
+                        <div class="arcanum-menu__details">
+                          <p class="arcanum-menu__name"><%- item.name %></p>
+                          <% if (item.description) { %>
+                            <p class="arcanum-menu__description"><%- item.description %></p>
+                          <% } %>
+                          <ul class="arcanum-menu__prices">
+                            <% item.prices.forEach(function (option) { %>
+                              <li>
+                                <% if (option.amount) { %>
+                                  <span class="arcanum-menu__amount"><%- option.amount %></span>
+                                <% } %>
+                                <span class="arcanum-menu__price"><%- option.price %></span>
+                              </li>
+                            <% }); %>
+                          </ul>
+                        </div>
+                      </li>
+                    <% }); %>
+                  </ul>
+                </div>
+              <% }); %>
+            </div>
+          </section>
+        <% }); %>
+      <% } else { %>
+        <div class="arcanum-menu__container arcanum-menu__empty">
+          <h2 class="arcanum-menu__heading"><%- menu.title %></h2>
+          <p>Кальянное меню пока недоступно.</p>
+        </div>
+      <% } %>
+    </div>
+  <% }); %>
+</main>

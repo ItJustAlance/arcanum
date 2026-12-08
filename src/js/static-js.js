@@ -174,4 +174,13 @@ $(function() {
 		$(this).addClass('active').siblings().removeClass('active')
 			.parents('.js-tabs-wrapper').find('.js-tabs-box').eq($(this).index()).addClass('show').siblings('.js-tabs-box').removeClass('show');
 	})
+
+	$('.menu-href').click(function() {
+		const $target = $($(this).attr('href'));
+		const offset = parseFloat($target.css('scroll-margin-top')) || 0;
+		$(this).closest('ul').find('[aria-current]').removeAttr('aria-current');
+		$(this).attr('aria-current', 'location');
+		$('html, body').stop(true).animate({ scrollTop: $target.offset().top - offset }, 500, 'swing');
+		return false;
+	});
 });

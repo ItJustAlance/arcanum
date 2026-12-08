@@ -112,6 +112,7 @@ const baseConfig = {
 				{ from: "src/fonts", to: "fonts", noErrorOnMissing: true },
 				{ from: "src/favicon", to: "favicon", noErrorOnMissing: true },
 				{ from: "src/img", to: "img", noErrorOnMissing: true },
+				{ from: "src/css/menu.css", to: "css/menu.css" }, // отдельные стили для меню
 				{ from: "src/uploads", to: "uploads", noErrorOnMissing: true },
 			],
 		}),
