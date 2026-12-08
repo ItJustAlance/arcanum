@@ -1,7 +1,22 @@
+body.arcanum-menu-page {
+  overflow-x: clip;
+}
+
+.arcanum-menu-page > .over {
+  overflow: clip;
+}
+
+.arcanum-menu-page > .over > .header {
+  position: absolute;
+}
+
 .arcanum-menu {
   --menu-accent: #fc792d;
   --menu-border: rgba(255, 255, 255, 0.06);
-  --menu-offset: 92px;
+  --menu-sticky-top: 0px;
+  --menu-tabs-height: 77px;
+  --menu-categories-height: 102px;
+  --menu-offset: calc(var(--menu-sticky-top) + var(--menu-tabs-height) + var(--menu-categories-height));
   --menu-columns: 4;
   --menu-gap: 24px;
   width: 100%;
@@ -43,7 +58,12 @@
 }
 
 .arcanum-menu .arcanum-menu__navigation {
+  position: sticky;
+  top: var(--menu-sticky-top);
+  z-index: 12;
+  height: var(--menu-tabs-height);
   padding-top: 32px;
+  background: #1e1e1e;
 }
 
 .arcanum-menu .arcanum-menu__tabs {
@@ -85,7 +105,12 @@
 }
 
 .arcanum-menu .arcanum-menu__categories {
+  position: sticky;
+  top: calc(var(--menu-sticky-top) + var(--menu-tabs-height));
+  z-index: 11;
+  height: var(--menu-categories-height);
   padding-block: 28px 26px;
+  background: #1e1e1e;
 }
 
 .arcanum-menu .arcanum-menu__category-list {
@@ -265,7 +290,6 @@
 @media (max-width: 1279px) {
   .arcanum-menu {
     --menu-columns: 2;
-    --menu-offset: 76px;
   }
 
   .arcanum-menu .arcanum-menu__container {
@@ -277,9 +301,24 @@
   }
 }
 
+@media (max-width: 1160px) {
+  .arcanum-menu-page > .inner-page {
+    padding-top: 64px;
+  }
+
+  .arcanum-menu-page > .over > .header {
+    position: fixed;
+  }
+
+  .arcanum-menu {
+    --menu-sticky-top: 64px;
+  }
+}
+
 @media (max-width: 600px) {
   .arcanum-menu {
-    --menu-offset: 66px;
+    --menu-tabs-height: 48px;
+    --menu-categories-height: 67px;
     --menu-gap: 16px;
   }
 

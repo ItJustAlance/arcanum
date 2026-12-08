@@ -193,6 +193,12 @@ $(function() {
     $(".just-modal").removeClass("open in");
   });
 	
+	$('.arcanum-menu__tabs').on('click', 'li:not(.active)', function() {
+		const $menu = $(this).closest('.arcanum-menu');
+		const top = $menu.offset().top - parseFloat($menu.find('.arcanum-menu__navigation').css('top'));
+		$('html, body').stop(true).scrollTop(Math.min(window.scrollY, top));
+	});
+
 	$('.js-tabs-list').delegate('li:not(.active)', 'click', function() {
 		$(this).addClass('active').siblings().removeClass('active')
 			.parents('.js-tabs-wrapper').find('.js-tabs-box').eq($(this).index()).addClass('show').siblings('.js-tabs-box').removeClass('show');

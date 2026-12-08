@@ -13,17 +13,19 @@
   <% menus.forEach(function (menu, index) { %>
     <div class="arcanum-menu__panel arcanum-menu__panel--<%- menu.id %> js-tabs-box<%= index === 0 ? ' show' : '' %>" id="menu-<%- menu.id %>">
       <% if (menu.sections.length) { %>
-        <nav class="arcanum-menu__categories arcanum-menu__container" aria-label="Разделы: <%- menu.title %>">
-          <ul class="arcanum-menu__category-list">
-            <% menu.sections.forEach(function (section, index) { %>
-              <li>
-                <a class="arcanum-menu__category menu-href" href="#menu-<%- menu.id %>-<%- section.id %>"<%= index === 0 ? ' aria-current="location"' : '' %>><%- section.title %></a>
-              </li>
-            <% }); %>
-            <% (menu.unavailable || []).forEach(function (title) { %>
-              <li><span class="arcanum-menu__category" aria-disabled="true"><%- title %></span></li>
-            <% }); %>
-          </ul>
+        <nav class="arcanum-menu__categories" aria-label="Разделы: <%- menu.title %>">
+          <div class="arcanum-menu__container">
+            <ul class="arcanum-menu__category-list">
+              <% menu.sections.forEach(function (section, index) { %>
+                <li>
+                  <a class="arcanum-menu__category menu-href" href="#menu-<%- menu.id %>-<%- section.id %>"<%= index === 0 ? ' aria-current="location"' : '' %>><%- section.title %></a>
+                </li>
+              <% }); %>
+              <% (menu.unavailable || []).forEach(function (title) { %>
+                <li><span class="arcanum-menu__category" aria-disabled="true"><%- title %></span></li>
+              <% }); %>
+            </ul>
+          </div>
         </nav>
         <% menu.sections.forEach(function (section) { %>
           <section class="arcanum-menu__section" id="menu-<%- menu.id %>-<%- section.id %>">
