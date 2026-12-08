@@ -10,6 +10,7 @@
     "build": "webpack --mode production && prettier --print-width=120 --parser html --write dist/*.html"
   },
   "dependencies": {
+    "@fancyapps/ui": "6.1.15",
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.8",
     "jquery": "^3.7.1",

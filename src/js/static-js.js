@@ -87,7 +87,18 @@ $(function() {
 		slidesToScroll: 1,
 		infinite: true,
 		prevArrow: $('.js-events-prev'),
-		nextArrow: $('.js-events-next')
+		nextArrow: $('.js-events-next'),
+		responsive: [
+			{
+				breakpoint: 576,
+				settings: {
+					slidesToShow: 1,
+					slidesToScroll: 1,
+					arrows: false,
+					variableWidth: false,
+				}
+			}
+		]
 	});
 	$('.js-interior-multi-slider').slick({
 		slidesToShow: 1,
@@ -115,6 +126,18 @@ $(function() {
     prevArrow: $('.js-vip-prev'),
     nextArrow: $('.js-vip-next')
   });
+
+  $('.js-news-gallery-photos').slick({
+    rows: 0,
+    dots: true,
+    dotsClass: 'news-gallery__dots',
+    customPaging: function(slider, index) {
+      const src = slider.$slides.eq(index).find('img').attr('src');
+      return $('<button type="button">').append($('<img>', { src, alt: '', loading: 'lazy' }));
+    },
+    responsive: [{ breakpoint: 1161, settings: { arrows: false } }]
+  });
+  window.Fancybox?.bind('.news-gallery [data-fancybox]:not(.slick-cloned *)');
 
   // Persons counter
   class PersonsCounter {

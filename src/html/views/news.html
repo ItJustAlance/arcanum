@@ -1,9 +1,47 @@
 <%
 var data = {
-  title: "Новость — Arcanum Lounge",
+  title: "Официальное открытие ARCANUM состоялось!",
   copyright: "Arcanum",
   logo: "img/logo-menu.svg"
 };
+
+var gallery = [
+  { src: 'img/news-opening-1.webp', alt: 'Танцовщица на открытии Arcanum' },
+  { src: 'img/news-opening-2.webp', alt: 'Артисты с подсвеченным веером на открытии Arcanum' },
+  { src: 'img/news-opening-3.webp', alt: 'Выступление с питоном' },
+  { src: 'img/news-opening-4.webp', alt: 'Гостья у стола с угощениями' }
+];
+
+var relatedNews = [
+  {
+    title: 'Скоро официальное открытие',
+    description: 'Вечеринка в марокканском стиле, выступления и розыгрыш подарков для гостей Arcanum.',
+    image: 'img/news-related-opening.webp',
+    date: '2026-11-27',
+    href: 'https://hp.arcanum.space/events/oficialnoe-otk/'
+  },
+  {
+    title: 'Техническое открытие',
+    description: 'В Arcanum открылась авторская кухня. В меню уже есть блюда и кальяны.',
+    image: 'img/news.png',
+    date: '2026-11-27',
+    href: 'https://hp.arcanum.space/events/novost-1/'
+  },
+  {
+    title: 'Новогодние корпоративы в Arcanum',
+    description: 'Новогодний вечер для команды с индивидуальной программой и меню.',
+    image: 'img/news-related-corporate.webp',
+    date: '2026-12-02',
+    href: 'https://hp.arcanum.space/events/novogodnie-korporativy-v-arcanum-/'
+  },
+  {
+    title: 'Какой чизкейк добавить в меню?',
+    description: 'Arcanum собирает предложения гостей для десертной карты.',
+    image: 'img/news-related-dessert.webp',
+    date: '2026-11-28',
+    href: 'https://t.me/hookahplace_arcanum/121'
+  }
+];
 
 var headerHtml = _.template(require('../includes/header.html'))(data);
 var mobileFooter = _.template(require('../includes/mobile-footer.html'))(data);
@@ -23,6 +61,9 @@ var footerHtml = _.template(require('../includes/footer.html'))({
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fancybox.css">
+  <link rel="stylesheet" href="css/news.css">
+  <script src="js/fancybox.umd.js" defer></script>
 </head>
 <body>
 
@@ -30,57 +71,67 @@ var footerHtml = _.template(require('../includes/footer.html'))({
   <%= headerHtml %>
 
   <main class="news-page">
-    <section class="news-article">
+    <section class="news-article news-article--gallery">
       <div class="news-article__inner all">
 
-        <div class="news-article__aside">
-          <img class="news-article__image" src="img/news.png" alt="Новость Arcanum">
-        </div>
-
-        <div class="news-article__head">
-          <nav class="breadcrumb" aria-label="Хлебные крошки">
-            <a href="/" class="breadcrumb__item">Главная страница</a>
-            <span class="breadcrumb__sep">/</span>
-            <a href="#" class="breadcrumb__item">Новости</a>
-            <span class="breadcrumb__sep">/</span>
-            <span class="breadcrumb__item breadcrumb__item--active">Название новости</span>
-          </nav>
-          <h1 class="news-article__title">Пример текста заголовка новости</h1>
-        </div>
-
-        <div class="news-article__body-text">
-          <div class="news-article__text">
-            <p>Сайт рыбатекст поможет дизайнеру, верстальщику, вебмастеру сгенерировать несколько абзацев более менее осмысленного текста рыбы на русском языке, а начинающему оратору отточить навык публичных выступлений в домашних условиях. При создании генератора мы использовали небезизвестный универсальный код речей. Текст генерируется абзацами случайным образом от двух до десяти предложений в абзаце, что позволяет сделать текст более привлекательным и живым для визуально-слухового восприятия.</p>
-            <p>По своей сути рыбатекст является альтернативой традиционному lorem ipsum, который вызывает у некоторых людей недоумение при попытках прочитать рыбу текст. В отличие от lorem ipsum, текст рыба на русском языке наполнит любой макет непонятным смыслом и придаст неповторимый колорит советских времён.</p>
+        <div class="news-article__aside news-gallery" role="region" aria-label="Фотографии новости">
+          <div class="news-gallery__photos js-news-gallery-photos">
+            <% gallery.forEach(function (photo, index) { %>
+              <div>
+                <a class="news-gallery__photo" href="<%- photo.src %>" data-fancybox="news-photos">
+                  <img class="news-article__image" src="<%- photo.src %>" alt="<%- photo.alt %>"<%= index ? ' loading="lazy"' : '' %>>
+                </a>
+              </div>
+            <% }); %>
           </div>
-          <p class="news-article__date">1 июня 2026 в 20:00</p>
         </div>
 
-        <div class="news-other">
+        <div class="news-article__content">
+          <div class="news-article__head">
+            <nav class="breadcrumb" aria-label="Хлебные крошки">
+              <a href="/" class="breadcrumb__item">Главная страница</a>
+              <span class="breadcrumb__sep">/</span>
+              <a href="/#events" class="breadcrumb__item">Новости</a>
+              <span class="breadcrumb__sep">/</span>
+              <span class="breadcrumb__item breadcrumb__item--active"><%- data.title %></span>
+            </nav>
+            <h1 class="news-article__title"><%- data.title %></h1>
+          </div>
+
+          <div class="news-article__body-text">
+            <div class="news-article__text">
+              <p>Официальное открытие ARCANUM состоялось! ❤️ В этот вечер мы перенесли гостей в атмосферу Марокко: восточные танцы, сияющие костюмы, шоу с LED-вейлами, огненные краски и даже неожиданный гость — питон. Получился настоящий восточный вечер, который мы ещё долго будем вспоминать. Спасибо всем, кто провёл этот вечер вместе с нами!</p>
+              <p>📍 Новоостаповская, 20</p>
+              <p>📞 <a href="tel:+79165492702">8 (916) 549-27-02</a></p>
+            </div>
+            <time class="news-article__date" datetime="2026-11-27">27.11.2026</time>
+          </div>
+        </div>
+
+        <div class="news-other<%= relatedNews.some(function (item) { return item.image; }) ? ' news-other--with-media' : '' %>">
           <h2 class="news-other__title">Другие новости</h2>
           <div class="news-other__cards">
 
-            <article class="news-card">
-              <h3 class="news-card__title">Пример заголовка новости</h3>
-              <p class="news-card__desc">Короткое описание новости/мероприятия, содержащее в себе текст из одной, двух или большее количество строк.</p>
-              <a href="#" class="news-card__link">
-                <span>Подробнее</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="10" viewBox="0 0 12 10" fill="none">
-                  <path d="M1 5H11M11 5L7 1M11 5L7 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </article>
-
-            <article class="news-card">
-              <h3 class="news-card__title">Пример заголовка новости</h3>
-              <p class="news-card__desc">Короткое описание новости/мероприятия, содержащее в себе текст из одной, двух или большее количество строк.</p>
-              <a href="#" class="news-card__link">
-                <span>Подробнее</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="10" viewBox="0 0 12 10" fill="none">
-                  <path d="M1 5H11M11 5L7 1M11 5L7 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-            </article>
+            <% relatedNews.forEach(function (item) { %>
+              <article class="news-card<%= item.image ? ' news-card--with-media' : '' %>">
+                <% if (item.image) { %>
+                  <img class="news-card__image" src="<%- item.image %>" alt="" width="377" height="283" loading="lazy">
+                <% } %>
+                <div class="news-card__body">
+                  <h3 class="news-card__title"><%- item.title %></h3>
+                  <p class="news-card__desc"><%- item.description %></p>
+                  <% if (item.date) { %>
+                    <time class="news-card__date" datetime="<%- item.date %>"><%- item.date.split('-').reverse().join('.') %></time>
+                  <% } %>
+                  <a href="<%- item.href %>" class="news-card__link">
+                    <span>Подробнее</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="10" viewBox="0 0 12 10" fill="none">
+                      <path d="M1 5H11M11 5L7 1M11 5L7 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            <% }); %>
 
           </div>
         </div>

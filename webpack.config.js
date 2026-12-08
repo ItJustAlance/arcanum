@@ -113,6 +113,9 @@ const baseConfig = {
 				{ from: "src/favicon", to: "favicon", noErrorOnMissing: true },
 				{ from: "src/img", to: "img", noErrorOnMissing: true },
 				{ from: "src/css/menu.css", to: "css/menu.css" }, // отдельные стили для меню
+				{ from: "src/css/news.css", to: "css/news.css" },
+				{ from: "node_modules/@fancyapps/ui/dist/fancybox/fancybox.css", to: "css/fancybox.css" },
+				{ from: "node_modules/@fancyapps/ui/dist/fancybox/fancybox.umd.js", to: "js/fancybox.umd.js" },
 				{ from: "src/uploads", to: "uploads", noErrorOnMissing: true },
 			],
 		}),
