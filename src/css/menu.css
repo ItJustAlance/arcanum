@@ -107,7 +107,7 @@ body.arcanum-menu-page {
 .arcanum-menu .arcanum-menu__categories {
   position: sticky;
   top: calc(var(--menu-sticky-top) + var(--menu-tabs-height));
-  z-index: 11;
+  z-index: 12;
   height: var(--menu-categories-height);
   padding-block: 28px 26px;
   background: #1e1e1e;
